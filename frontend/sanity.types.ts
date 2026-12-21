@@ -567,7 +567,8 @@ export type SlugTranslationQueryResult =
   | null
 
 // Query TypeMap
-declare global {
+import '@sanity/client'
+declare module '@sanity/client' {
   interface SanityQueries {
     '\n  *[_type == "settings" && language == $lang][0]{\n    title,\n    description,\n    ogImage{\n  asset,\n  hotspot,\n  crop,\n  alt\n}\n  }\n': SettingsQueryResult
     '\n  *[_type == "header" && language == $lang][0]{\n    _id,\n    _type,\n  }\n': HeaderQueryResult
@@ -576,8 +577,4 @@ declare global {
     '\n  *[defined(slug.current) && language == $lang]{\n    "slug": slug.current,\n    _type,\n    _updatedAt,\n    "noIndex": seo.noIndex == true\n  }\n': SitemapDataQueryResult
     '\n  *[slug.current == $slug && language == $fromLang][0]{\n    _id,\n    _type,\n    "slug": slug.current,\n    "translatedDoc": *[_type == "translation.metadata" && ^._id in translations[].value._ref][0]\n      .translations[_key == $toLang][0].value->{\n        "slug": slug.current\n      }\n  }\n': SlugTranslationQueryResult
   }
-}
-// Lets @sanity/client releases that predate the global registry read it too
-declare module '@sanity/client' {
-  interface SanityQueries extends globalThis.SanityQueries {}
 }
