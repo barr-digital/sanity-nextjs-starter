@@ -93,7 +93,6 @@ Page documents expose a `pageBuilder` array of block objects. Adding or changing
 6. **Follow nearby conventions** — naming, component signature, Tailwind style. Don't introduce new patterns (routing, state, libraries) without discussion.
 7. **Reuse design tokens and existing helpers** — typography utilities, `Picture`/`Link` UI components, `urlFor` image helpers, color tokens. Don't hardcode sizes/colors when a token exists.
 8. **SEO by default**: every routed page gets per-page metadata through the shared metadata helper; leave keys out to inherit global defaults — never return `undefined`.
-9. **If a task touches more than 3 files, list them and wait for confirmation** before proceeding.
 
 ## Key conventions
 

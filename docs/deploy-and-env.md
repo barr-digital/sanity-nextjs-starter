@@ -70,8 +70,8 @@ git checkout main && git pull             # in this repo; projects: development
 git checkout -b feat/<kebab-name>         # or fix/, chore/ — include task ID if available
 # … work …
 npm run type-check && npm run lint        # must pass
-git add -p && git commit -m "…"           # English, with confirmation
-git push -u origin feat/<kebab-name>      # with confirmation
+git add -p && git commit -m "…"           # English
+git push -u origin feat/<kebab-name>
 ```
 
 Merges are the Tech Lead's call. Releases are tagged via `release/vX.Y.Z` branches and tracked in `CHANGELOG.md` (Keep a Changelog).
